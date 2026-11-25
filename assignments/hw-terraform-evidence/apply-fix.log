@@ -1,0 +1,74 @@
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_ec2_instance_type_offerings.web: Reading...
+aws_iam_role.web: Refreshing state... [id=seis616-tf-web-role]
+aws_vpc.main: Refreshing state... [id=vpc-0d7750c439505339e]
+data.aws_ssm_parameter.al2023: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+data.aws_ec2_instance_type_offerings.web: Read complete after 0s [id=us-east-1]
+aws_iam_role_policy_attachment.web_ssm: Refreshing state... [id=seis616-tf-web-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_role_policy.web_s3_read: Refreshing state... [id=seis616-tf-web-role:read-seis665-public]
+aws_iam_instance_profile.web: Refreshing state... [id=seis616-tf-web-profile]
+aws_internet_gateway.main: Refreshing state... [id=igw-077aaf93e95ba01f1]
+aws_security_group.db: Refreshing state... [id=sg-07e440b929283fa83]
+aws_route_table.private: Refreshing state... [id=rtb-0d0af9bf30f09cd09]
+aws_subnet.public_b: Refreshing state... [id=subnet-01be5a484263527e0]
+aws_subnet.public_a: Refreshing state... [id=subnet-03a24c65223ec24b3]
+aws_security_group.alb: Refreshing state... [id=sg-0f2c3e33536252a11]
+aws_security_group.web: Refreshing state... [id=sg-019cba5d801fef305]
+aws_subnet.private_b: Refreshing state... [id=subnet-05b27e48ef7689cc4]
+aws_subnet.private_a: Refreshing state... [id=subnet-0589a5f75ba1d495e]
+aws_lb_target_group.web: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec]
+aws_route_table.public: Refreshing state... [id=rtb-0fc8412cb06cd4fac]
+aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-05610db04f0d4e258]
+aws_vpc_security_group_egress_rule.web_all: Refreshing state... [id=sgr-050627e13fdd104e9]
+aws_vpc_security_group_egress_rule.alb_to_web: Refreshing state... [id=sgr-08b5005d4d4fe601a]
+aws_vpc_security_group_ingress_rule.web_http: Refreshing state... [id=sgr-0d2651699770a2191]
+aws_route_table_association.private_b: Refreshing state... [id=rtbassoc-0c4ce9d8091213357]
+aws_route_table_association.public_a: Refreshing state... [id=rtbassoc-01a73262d3a2f367b]
+aws_route_table_association.private_a: Refreshing state... [id=rtbassoc-090d253761d33923d]
+aws_route_table_association.public_b: Refreshing state... [id=rtbassoc-002633a2eb36a3d0d]
+aws_db_subnet_group.mysql: Refreshing state... [id=seis616-tf-db-subnets]
+aws_lb.web: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:loadbalancer/app/seis616-tf-alb/ff74c0794d6dacee]
+aws_instance.web1: Refreshing state... [id=i-03c61dddb8313a7fd]
+aws_instance.web2: Refreshing state... [id=i-05f09fa033000be08]
+aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:listener/app/seis616-tf-alb/ff74c0794d6dacee/0b29cfa91ab55187]
+aws_db_instance.mysql: Refreshing state... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ]
+aws_lb_target_group_attachment.web2: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec,i-05f09fa033000be08,80]
+aws_lb_target_group_attachment.web1: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec,i-03c61dddb8313a7fd,80]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_vpc_security_group_ingress_rule.db_mysql_from_web will be created
+  + resource "aws_vpc_security_group_ingress_rule" "db_mysql_from_web" {
+      + arn                          = (known after apply)
+      + description                  = "MySQL from the web server security group only"
+      + from_port                    = 3306
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = "sg-019cba5d801fef305"
+      + region                       = "us-east-1"
+      + security_group_id            = "sg-07e440b929283fa83"
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Project" = "seis616-terraform-website"
+        }
+      + to_port                      = 3306
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+aws_vpc_security_group_ingress_rule.db_mysql_from_web: Creating...
+aws_vpc_security_group_ingress_rule.db_mysql_from_web: Creation complete after 1s [id=sgr-06921b45c9e303909]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns_name = "seis616-tf-alb-1372724226.us-east-1.elb.amazonaws.com"
+alb_url = "http://seis616-tf-alb-1372724226.us-east-1.elb.amazonaws.com"
+instance1_public_ip = "32.202.158.33"
+instance2_public_ip = "44.201.203.215"
+rds_endpoint = "seis616-tf-mysql.c6to8euw2plx.us-east-1.rds.amazonaws.com"
+rds_port = 3306

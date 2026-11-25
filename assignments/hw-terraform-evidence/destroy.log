@@ -1,0 +1,1177 @@
+data.aws_ec2_instance_type_offerings.web: Reading...
+data.aws_ssm_parameter.al2023: Reading...
+aws_vpc.main: Refreshing state... [id=vpc-0d7750c439505339e]
+aws_iam_role.web: Refreshing state... [id=seis616-tf-web-role]
+data.aws_ssm_parameter.al2023: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+data.aws_ec2_instance_type_offerings.web: Read complete after 0s [id=us-east-1]
+aws_iam_role_policy_attachment.web_ssm: Refreshing state... [id=seis616-tf-web-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_role_policy.web_s3_read: Refreshing state... [id=seis616-tf-web-role:read-seis665-public]
+aws_iam_instance_profile.web: Refreshing state... [id=seis616-tf-web-profile]
+aws_subnet.public_a: Refreshing state... [id=subnet-03a24c65223ec24b3]
+aws_route_table.private: Refreshing state... [id=rtb-0d0af9bf30f09cd09]
+aws_security_group.web: Refreshing state... [id=sg-019cba5d801fef305]
+aws_security_group.db: Refreshing state... [id=sg-07e440b929283fa83]
+aws_subnet.private_b: Refreshing state... [id=subnet-05b27e48ef7689cc4]
+aws_internet_gateway.main: Refreshing state... [id=igw-077aaf93e95ba01f1]
+aws_subnet.public_b: Refreshing state... [id=subnet-01be5a484263527e0]
+aws_subnet.private_a: Refreshing state... [id=subnet-0589a5f75ba1d495e]
+aws_security_group.alb: Refreshing state... [id=sg-0f2c3e33536252a11]
+aws_lb_target_group.web: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec]
+aws_route_table.public: Refreshing state... [id=rtb-0fc8412cb06cd4fac]
+aws_vpc_security_group_egress_rule.web_all: Refreshing state... [id=sgr-050627e13fdd104e9]
+aws_vpc_security_group_ingress_rule.web_http: Refreshing state... [id=sgr-0d2651699770a2191]
+aws_route_table_association.private_b: Refreshing state... [id=rtbassoc-0c4ce9d8091213357]
+aws_route_table_association.private_a: Refreshing state... [id=rtbassoc-090d253761d33923d]
+aws_db_subnet_group.mysql: Refreshing state... [id=seis616-tf-db-subnets]
+aws_vpc_security_group_ingress_rule.db_mysql_from_web: Refreshing state... [id=sgr-06921b45c9e303909]
+aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-05610db04f0d4e258]
+aws_vpc_security_group_egress_rule.alb_to_web: Refreshing state... [id=sgr-08b5005d4d4fe601a]
+aws_route_table_association.public_b: Refreshing state... [id=rtbassoc-002633a2eb36a3d0d]
+aws_route_table_association.public_a: Refreshing state... [id=rtbassoc-01a73262d3a2f367b]
+aws_lb.web: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:loadbalancer/app/seis616-tf-alb/ff74c0794d6dacee]
+aws_instance.web2: Refreshing state... [id=i-05f09fa033000be08]
+aws_instance.web1: Refreshing state... [id=i-03c61dddb8313a7fd]
+aws_db_instance.mysql: Refreshing state... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ]
+aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:listener/app/seis616-tf-alb/ff74c0794d6dacee/0b29cfa91ab55187]
+aws_lb_target_group_attachment.web2: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec,i-05f09fa033000be08,80]
+aws_lb_target_group_attachment.web1: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec,i-03c61dddb8313a7fd,80]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_db_instance.mysql will be destroyed
+  - resource "aws_db_instance" "mysql" {
+      - address                               = "seis616-tf-mysql.c6to8euw2plx.us-east-1.rds.amazonaws.com" -> null
+      - allocated_storage                     = 20 -> null
+      - apply_immediately                     = false -> null
+      - arn                                   = "arn:aws:rds:us-east-1:762760349846:db:seis616-tf-mysql" -> null
+      - auto_minor_version_upgrade            = true -> null
+      - availability_zone                     = "us-east-1a" -> null
+      - backup_retention_period               = 0 -> null
+      - backup_target                         = "region" -> null
+      - backup_window                         = "09:01-09:31" -> null
+      - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
+      - copy_tags_to_snapshot                 = false -> null
+      - customer_owned_ip_enabled             = false -> null
+      - database_insights_mode                = "standard" -> null
+      - db_subnet_group_name                  = "seis616-tf-db-subnets" -> null
+      - dedicated_log_volume                  = false -> null
+      - delete_automated_backups              = true -> null
+      - deletion_protection                   = false -> null
+      - domain_dns_ips                        = [] -> null
+      - enabled_cloudwatch_logs_exports       = [] -> null
+      - endpoint                              = "seis616-tf-mysql.c6to8euw2plx.us-east-1.rds.amazonaws.com:3306" -> null
+      - engine                                = "mysql" -> null
+      - engine_lifecycle_support              = "open-source-rds-extended-support" -> null
+      - engine_version                        = "8.4" -> null
+      - engine_version_actual                 = "8.4.11" -> null
+      - hosted_zone_id                        = "Z2R2ITUGPM61AM" -> null
+      - iam_database_authentication_enabled   = false -> null
+      - id                                    = "db-XN4QBBOHSBEED4IF7LYVUTEVMQ" -> null
+      - identifier                            = "seis616-tf-mysql" -> null
+      - instance_class                        = "db.t3.micro" -> null
+      - iops                                  = 0 -> null
+      - kms_key_id                            = "arn:aws:kms:us-east-1:762760349846:key/fbc33788-213e-4db4-a0e5-77223d9cb781" -> null
+      - license_model                         = "general-public-license" -> null
+      - listener_endpoint                     = [] -> null
+      - maintenance_window                    = "sat:07:02-sat:07:32" -> null
+      - manage_master_user_password           = true -> null
+      - master_user_secret                    = [
+          - {
+              - kms_key_id    = "arn:aws:kms:us-east-1:762760349846:key/ee180e4d-77be-451d-b316-ceb23f0b1ca6"
+              - secret_arn    = "arn:aws:secretsmanager:us-east-1:762760349846:secret:rds!db-70ce9163-f7ae-4b7e-bd0d-48e2f1b492df-NLe7vC"
+              - secret_status = "active"
+            },
+        ] -> null
+      - max_allocated_storage                 = 0 -> null
+      - monitoring_interval                   = 0 -> null
+      - multi_az                              = false -> null
+      - multi_tenant                          = false -> null
+      - network_type                          = "IPV4" -> null
+      - option_group_name                     = "default:mysql-8-4" -> null
+      - parameter_group_name                  = "default.mysql8.4" -> null
+      - password_wo                           = (write-only attribute) -> null
+      - performance_insights_enabled          = false -> null
+      - performance_insights_retention_period = 0 -> null
+      - port                                  = 3306 -> null
+      - publicly_accessible                   = false -> null
+      - region                                = "us-east-1" -> null
+      - replicas                              = [] -> null
+      - resource_id                           = "db-XN4QBBOHSBEED4IF7LYVUTEVMQ" -> null
+      - skip_final_snapshot                   = true -> null
+      - status                                = "available" -> null
+      - storage_encrypted                     = true -> null
+      - storage_throughput                    = 0 -> null
+      - storage_type                          = "gp2" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - upgrade_rollout_order                 = "second" -> null
+      - username                              = "admin" -> null
+      - vpc_security_group_ids                = [
+          - "sg-07e440b929283fa83",
+        ] -> null
+        # (16 unchanged attributes hidden)
+    }
+
+  # aws_db_subnet_group.mysql will be destroyed
+  - resource "aws_db_subnet_group" "mysql" {
+      - arn                     = "arn:aws:rds:us-east-1:762760349846:subgrp:seis616-tf-db-subnets" -> null
+      - description             = "All private subnets" -> null
+      - id                      = "seis616-tf-db-subnets" -> null
+      - name                    = "seis616-tf-db-subnets" -> null
+      - region                  = "us-east-1" -> null
+      - subnet_ids              = [
+          - "subnet-0589a5f75ba1d495e",
+          - "subnet-05b27e48ef7689cc4",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {} -> null
+      - tags_all                = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id                  = "vpc-0d7750c439505339e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_instance_profile.web will be destroyed
+  - resource "aws_iam_instance_profile" "web" {
+      - arn         = "arn:aws:iam::762760349846:instance-profile/seis616-tf-web-profile" -> null
+      - create_date = "2026-11-25T20:36:19Z" -> null
+      - id          = "seis616-tf-web-profile" -> null
+      - name        = "seis616-tf-web-profile" -> null
+      - path        = "/" -> null
+      - role        = "seis616-tf-web-role" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - unique_id   = "AIPA3DGAPJCLKBF6JV6AJ" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role.web will be destroyed
+  - resource "aws_iam_role" "web" {
+      - arn                   = "arn:aws:iam::762760349846:role/seis616-tf-web-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-25T20:36:18Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "seis616-tf-web-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "seis616-tf-web-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - unique_id             = "AROA3DGAPJCLKUCQZ55OW" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "read-seis665-public" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "s3:GetObject"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::seis665-public/*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.web_s3_read will be destroyed
+  - resource "aws_iam_role_policy" "web_s3_read" {
+      - id          = "seis616-tf-web-role:read-seis665-public" -> null
+      - name        = "read-seis665-public" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:GetObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::seis665-public/*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "seis616-tf-web-role" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.web_ssm will be destroyed
+  - resource "aws_iam_role_policy_attachment" "web_ssm" {
+      - id         = "seis616-tf-web-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "seis616-tf-web-role" -> null
+    }
+
+  # aws_instance.web1 will be destroyed
+  - resource "aws_instance" "web1" {
+      - ami                                  = (sensitive value) -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:762760349846:instance/i-03c61dddb8313a7fd" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "seis616-tf-web-profile" -> null
+      - id                                   = "i-03c61dddb8313a7fd" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-08ac015eb7c192243" -> null
+      - private_dns                          = "ip-10-0-0-53.ec2.internal" -> null
+      - private_ip                           = "10.0.0.53" -> null
+      - public_dns                           = "ec2-32-202-158-33.compute-1.amazonaws.com" -> null
+      - public_ip                            = "32.202.158.33" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-03a24c65223ec24b3" -> null
+      - tags                                 = {
+          - "Name" = "seis616-web-1"
+        } -> null
+      - tags_all                             = {
+          - "Name"    = "seis616-web-1"
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #!/bin/bash
+            # User data from the CloudFormation (CorpWeb) assignment, unchanged.
+            dnf update -y
+            dnf install -y git httpd php
+            service httpd start
+            chkconfig httpd on
+            aws s3 cp s3://seis665-public/index.php /var/www/html/
+        EOT -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-019cba5d801fef305",
+        ] -> null
+        # (8 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-08ac015eb7c192243" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {
+              - "Project" = "seis616-terraform-website"
+            } -> null
+          - tags_all              = {
+              - "Project" = "seis616-terraform-website"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0e8c26ba4045b7c27" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_instance.web2 will be destroyed
+  - resource "aws_instance" "web2" {
+      - ami                                  = (sensitive value) -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:762760349846:instance/i-05f09fa033000be08" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1b" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "seis616-tf-web-profile" -> null
+      - id                                   = "i-05f09fa033000be08" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0c087e3b179f7ce61" -> null
+      - private_dns                          = "ip-10-0-1-83.ec2.internal" -> null
+      - private_ip                           = "10.0.1.83" -> null
+      - public_dns                           = "ec2-44-201-203-215.compute-1.amazonaws.com" -> null
+      - public_ip                            = "44.201.203.215" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-01be5a484263527e0" -> null
+      - tags                                 = {
+          - "Name" = "seis616-web-2"
+        } -> null
+      - tags_all                             = {
+          - "Name"    = "seis616-web-2"
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #!/bin/bash
+            # User data from the CloudFormation (CorpWeb) assignment, unchanged.
+            dnf update -y
+            dnf install -y git httpd php
+            service httpd start
+            chkconfig httpd on
+            aws s3 cp s3://seis665-public/index.php /var/www/html/
+        EOT -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-019cba5d801fef305",
+        ] -> null
+        # (8 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0c087e3b179f7ce61" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {
+              - "Project" = "seis616-terraform-website"
+            } -> null
+          - tags_all              = {
+              - "Project" = "seis616-terraform-website"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0f882d3aebdec5e58" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_internet_gateway.main will be destroyed
+  - resource "aws_internet_gateway" "main" {
+      - arn      = "arn:aws:ec2:us-east-1:762760349846:internet-gateway/igw-077aaf93e95ba01f1" -> null
+      - id       = "igw-077aaf93e95ba01f1" -> null
+      - owner_id = "762760349846" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name" = "seis616-tf-igw"
+        } -> null
+      - tags_all = {
+          - "Name"    = "seis616-tf-igw"
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id   = "vpc-0d7750c439505339e" -> null
+    }
+
+  # aws_lb.web will be destroyed
+  - resource "aws_lb" "web" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:762760349846:loadbalancer/app/seis616-tf-alb/ff74c0794d6dacee" -> null
+      - arn_suffix                                                   = "app/seis616-tf-alb/ff74c0794d6dacee" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "seis616-tf-alb-1372724226.us-east-1.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = false -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_prefix_for_ipv6_source_nat                            = "off" -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:762760349846:loadbalancer/app/seis616-tf-alb/ff74c0794d6dacee" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "seis616-tf-alb" -> null
+      - preserve_host_header                                         = false -> null
+      - region                                                       = "us-east-1" -> null
+      - security_groups                                              = [
+          - "sg-0f2c3e33536252a11",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-01be5a484263527e0",
+          - "subnet-03a24c65223ec24b3",
+        ] -> null
+      - tags                                                         = {} -> null
+      - tags_all                                                     = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id                                                       = "vpc-0d7750c439505339e" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - health_check_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-01be5a484263527e0" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-03a24c65223ec24b3" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:762760349846:listener/app/seis616-tf-alb/ff74c0794d6dacee/0b29cfa91ab55187" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:762760349846:listener/app/seis616-tf-alb/ff74c0794d6dacee/0b29cfa91ab55187" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:762760349846:loadbalancer/app/seis616-tf-alb/ff74c0794d6dacee" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - region                                                              = "us-east-1" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {} -> null
+      - tags_all                                                            = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # aws_lb_target_group.web will be destroyed
+  - resource "aws_lb_target_group" "web" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec" -> null
+      - arn_suffix                         = "targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec" -> null
+      - deregistration_delay               = "300" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:762760349846:loadbalancer/app/seis616-tf-alb/ff74c0794d6dacee",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "seis616-tf-web-tg" -> null
+      - port                               = 80 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "us-east-1" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-0d7750c439505339e" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 3 -> null
+          - interval            = 30 -> null
+          - matcher             = "200" -> null
+          - path                = "/" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 3 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_lb_target_group_attachment.web1 will be destroyed
+  - resource "aws_lb_target_group_attachment" "web1" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec,i-03c61dddb8313a7fd,80" -> null
+      - port             = 80 -> null
+      - region           = "us-east-1" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec" -> null
+      - target_id        = "i-03c61dddb8313a7fd" -> null
+    }
+
+  # aws_lb_target_group_attachment.web2 will be destroyed
+  - resource "aws_lb_target_group_attachment" "web2" {
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec,i-05f09fa033000be08,80" -> null
+      - port             = 80 -> null
+      - region           = "us-east-1" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec" -> null
+      - target_id        = "i-05f09fa033000be08" -> null
+    }
+
+  # aws_route_table.private will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:762760349846:route-table/rtb-0d0af9bf30f09cd09" -> null
+      - id               = "rtb-0d0af9bf30f09cd09" -> null
+      - owner_id         = "762760349846" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [] -> null
+      - tags             = {
+          - "Name" = "seis616-tf-private-rt"
+        } -> null
+      - tags_all         = {
+          - "Name"    = "seis616-tf-private-rt"
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id           = "vpc-0d7750c439505339e" -> null
+    }
+
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:762760349846:route-table/rtb-0fc8412cb06cd4fac" -> null
+      - id               = "rtb-0fc8412cb06cd4fac" -> null
+      - owner_id         = "762760349846" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-077aaf93e95ba01f1"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "seis616-tf-public-rt"
+        } -> null
+      - tags_all         = {
+          - "Name"    = "seis616-tf-public-rt"
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id           = "vpc-0d7750c439505339e" -> null
+    }
+
+  # aws_route_table_association.private_a will be destroyed
+  - resource "aws_route_table_association" "private_a" {
+      - id             = "rtbassoc-090d253761d33923d" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0d0af9bf30f09cd09" -> null
+      - subnet_id      = "subnet-0589a5f75ba1d495e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.private_b will be destroyed
+  - resource "aws_route_table_association" "private_b" {
+      - id             = "rtbassoc-0c4ce9d8091213357" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0d0af9bf30f09cd09" -> null
+      - subnet_id      = "subnet-05b27e48ef7689cc4" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public_a will be destroyed
+  - resource "aws_route_table_association" "public_a" {
+      - id             = "rtbassoc-01a73262d3a2f367b" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0fc8412cb06cd4fac" -> null
+      - subnet_id      = "subnet-03a24c65223ec24b3" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public_b will be destroyed
+  - resource "aws_route_table_association" "public_b" {
+      - id             = "rtbassoc-002633a2eb36a3d0d" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-0fc8412cb06cd4fac" -> null
+      - subnet_id      = "subnet-01be5a484263527e0" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:us-east-1:762760349846:security-group/sg-0f2c3e33536252a11" -> null
+      - description            = "Load balancer: HTTP from anywhere" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "HTTP to the web servers"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-019cba5d801fef305",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - id                     = "sg-0f2c3e33536252a11" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP from anywhere"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "seis616-tf-alb-sg" -> null
+      - owner_id               = "762760349846" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id                 = "vpc-0d7750c439505339e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.db will be destroyed
+  - resource "aws_security_group" "db" {
+      - arn                    = "arn:aws:ec2:us-east-1:762760349846:security-group/sg-07e440b929283fa83" -> null
+      - description            = "RDS MySQL: 3306 from the web servers only" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-07e440b929283fa83" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "MySQL from the web server security group only"
+              - from_port        = 3306
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-019cba5d801fef305",
+                ]
+              - self             = false
+              - to_port          = 3306
+            },
+        ] -> null
+      - name                   = "seis616-tf-db-sg" -> null
+      - owner_id               = "762760349846" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id                 = "vpc-0d7750c439505339e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.web will be destroyed
+  - resource "aws_security_group" "web" {
+      - arn                    = "arn:aws:ec2:us-east-1:762760349846:security-group/sg-019cba5d801fef305" -> null
+      - description            = "Web servers: HTTP from anywhere" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "All outbound (dnf, S3, SSM, MySQL)"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-019cba5d801fef305" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP from anywhere"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "seis616-tf-web-sg" -> null
+      - owner_id               = "762760349846" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id                 = "vpc-0d7750c439505339e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.private_a will be destroyed
+  - resource "aws_subnet" "private_a" {
+      - arn                                            = "arn:aws:ec2:us-east-1:762760349846:subnet/subnet-0589a5f75ba1d495e" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0589a5f75ba1d495e" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "762760349846" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "seis616-tf-private-a"
+        } -> null
+      - tags_all                                       = {
+          - "Name"    = "seis616-tf-private-a"
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id                                         = "vpc-0d7750c439505339e" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.private_b will be destroyed
+  - resource "aws_subnet" "private_b" {
+      - arn                                            = "arn:aws:ec2:us-east-1:762760349846:subnet/subnet-05b27e48ef7689cc4" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.0.3.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-05b27e48ef7689cc4" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "762760349846" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "seis616-tf-private-b"
+        } -> null
+      - tags_all                                       = {
+          - "Name"    = "seis616-tf-private-b"
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id                                         = "vpc-0d7750c439505339e" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public_a will be destroyed
+  - resource "aws_subnet" "public_a" {
+      - arn                                            = "arn:aws:ec2:us-east-1:762760349846:subnet/subnet-03a24c65223ec24b3" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-03a24c65223ec24b3" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "762760349846" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "seis616-tf-public-a"
+        } -> null
+      - tags_all                                       = {
+          - "Name"    = "seis616-tf-public-a"
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id                                         = "vpc-0d7750c439505339e" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public_b will be destroyed
+  - resource "aws_subnet" "public_b" {
+      - arn                                            = "arn:aws:ec2:us-east-1:762760349846:subnet/subnet-01be5a484263527e0" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.0.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-01be5a484263527e0" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "762760349846" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "seis616-tf-public-b"
+        } -> null
+      - tags_all                                       = {
+          - "Name"    = "seis616-tf-public-b"
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - vpc_id                                         = "vpc-0d7750c439505339e" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_vpc.main will be destroyed
+  - resource "aws_vpc" "main" {
+      - arn                                  = "arn:aws:ec2:us-east-1:762760349846:vpc/vpc-0d7750c439505339e" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.0.0.0/16" -> null
+      - default_network_acl_id               = "acl-0e0c6f39893a81807" -> null
+      - default_route_table_id               = "rtb-09512756267315ab2" -> null
+      - default_security_group_id            = "sg-012eb40e6a4d11f76" -> null
+      - dhcp_options_id                      = "dopt-06f78a61285fb28f7" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0d7750c439505339e" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-09512756267315ab2" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "762760349846" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Name" = "seis616-tf-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Name"    = "seis616-tf-vpc"
+          - "Project" = "seis616-terraform-website"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc_security_group_egress_rule.alb_to_web will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "alb_to_web" {
+      - arn                          = "arn:aws:ec2:us-east-1:762760349846:security-group-rule/sgr-08b5005d4d4fe601a" -> null
+      - description                  = "HTTP to the web servers" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-08b5005d4d4fe601a" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-019cba5d801fef305" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-0f2c3e33536252a11" -> null
+      - security_group_rule_id       = "sgr-08b5005d4d4fe601a" -> null
+      - tags_all                     = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.web_all will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "web_all" {
+      - arn                    = "arn:aws:ec2:us-east-1:762760349846:security-group-rule/sgr-050627e13fdd104e9" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "All outbound (dnf, S3, SSM, MySQL)" -> null
+      - id                     = "sgr-050627e13fdd104e9" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-019cba5d801fef305" -> null
+      - security_group_rule_id = "sgr-050627e13fdd104e9" -> null
+      - tags_all               = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.alb_http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:762760349846:security-group-rule/sgr-05610db04f0d4e258" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP from anywhere" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-05610db04f0d4e258" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-0f2c3e33536252a11" -> null
+      - security_group_rule_id = "sgr-05610db04f0d4e258" -> null
+      - tags_all               = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.db_mysql_from_web will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "db_mysql_from_web" {
+      - arn                          = "arn:aws:ec2:us-east-1:762760349846:security-group-rule/sgr-06921b45c9e303909" -> null
+      - description                  = "MySQL from the web server security group only" -> null
+      - from_port                    = 3306 -> null
+      - id                           = "sgr-06921b45c9e303909" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-019cba5d801fef305" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-07e440b929283fa83" -> null
+      - security_group_rule_id       = "sgr-06921b45c9e303909" -> null
+      - tags_all                     = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - to_port                      = 3306 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.web_http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "web_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:762760349846:security-group-rule/sgr-0d2651699770a2191" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP from anywhere" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0d2651699770a2191" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-019cba5d801fef305" -> null
+      - security_group_rule_id = "sgr-0d2651699770a2191" -> null
+      - tags_all               = {
+          - "Project" = "seis616-terraform-website"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+Plan: 0 to add, 0 to change, 33 to destroy.
+
+Changes to Outputs:
+  - alb_dns_name        = "seis616-tf-alb-1372724226.us-east-1.elb.amazonaws.com" -> null
+  - alb_url             = "http://seis616-tf-alb-1372724226.us-east-1.elb.amazonaws.com" -> null
+  - instance1_public_ip = "32.202.158.33" -> null
+  - instance2_public_ip = "44.201.203.215" -> null
+  - rds_endpoint        = "seis616-tf-mysql.c6to8euw2plx.us-east-1.rds.amazonaws.com" -> null
+  - rds_port            = 3306 -> null
+aws_iam_role_policy_attachment.web_ssm: Destroying... [id=seis616-tf-web-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_vpc_security_group_ingress_rule.db_mysql_from_web: Destroying... [id=sgr-06921b45c9e303909]
+aws_lb_target_group_attachment.web2: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec,i-05f09fa033000be08,80]
+aws_vpc_security_group_egress_rule.web_all: Destroying... [id=sgr-050627e13fdd104e9]
+aws_iam_role_policy.web_s3_read: Destroying... [id=seis616-tf-web-role:read-seis665-public]
+aws_route_table_association.private_a: Destroying... [id=rtbassoc-090d253761d33923d]
+aws_route_table_association.private_b: Destroying... [id=rtbassoc-0c4ce9d8091213357]
+aws_lb_target_group_attachment.web1: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec,i-03c61dddb8313a7fd,80]
+aws_vpc_security_group_egress_rule.alb_to_web: Destroying... [id=sgr-08b5005d4d4fe601a]
+aws_db_instance.mysql: Destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ]
+aws_lb_target_group_attachment.web2: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.web_http: Destroying... [id=sgr-0d2651699770a2191]
+aws_iam_role_policy.web_s3_read: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.alb_http: Destroying... [id=sgr-05610db04f0d4e258]
+aws_iam_role_policy_attachment.web_ssm: Destruction complete after 0s
+aws_lb_target_group_attachment.web1: Destruction complete after 0s
+aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:listener/app/seis616-tf-alb/ff74c0794d6dacee/0b29cfa91ab55187]
+aws_instance.web2: Destroying... [id=i-05f09fa033000be08]
+aws_lb_listener.http: Destruction complete after 0s
+aws_instance.web1: Destroying... [id=i-03c61dddb8313a7fd]
+aws_vpc_security_group_egress_rule.alb_to_web: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.web_all: Destruction complete after 0s
+aws_lb.web: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:loadbalancer/app/seis616-tf-alb/ff74c0794d6dacee]
+aws_route_table_association.private_a: Destruction complete after 0s
+aws_lb_target_group.web: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:762760349846:targetgroup/seis616-tf-web-tg/a80bf2fa9547b5ec]
+aws_vpc_security_group_ingress_rule.db_mysql_from_web: Destruction complete after 0s
+aws_route_table_association.private_b: Destruction complete after 0s
+aws_route_table.private: Destroying... [id=rtb-0d0af9bf30f09cd09]
+aws_lb_target_group.web: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.alb_http: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.web_http: Destruction complete after 0s
+aws_route_table.private: Destruction complete after 1s
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 00m10s elapsed]
+aws_instance.web2: Still destroying... [id=i-05f09fa033000be08, 00m10s elapsed]
+aws_instance.web1: Still destroying... [id=i-03c61dddb8313a7fd, 00m10s elapsed]
+aws_lb.web: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...er/app/seis616-tf-alb/ff74c0794d6dacee, 00m10s elapsed]
+aws_lb.web: Destruction complete after 17s
+aws_security_group.alb: Destroying... [id=sg-0f2c3e33536252a11]
+aws_security_group.alb: Destruction complete after 0s
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 00m20s elapsed]
+aws_instance.web2: Still destroying... [id=i-05f09fa033000be08, 00m20s elapsed]
+aws_instance.web1: Still destroying... [id=i-03c61dddb8313a7fd, 00m20s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 00m30s elapsed]
+aws_instance.web2: Still destroying... [id=i-05f09fa033000be08, 00m30s elapsed]
+aws_instance.web2: Destruction complete after 30s
+aws_instance.web1: Still destroying... [id=i-03c61dddb8313a7fd, 00m30s elapsed]
+aws_instance.web1: Destruction complete after 30s
+aws_route_table_association.public_b: Destroying... [id=rtbassoc-002633a2eb36a3d0d]
+aws_iam_instance_profile.web: Destroying... [id=seis616-tf-web-profile]
+aws_route_table_association.public_a: Destroying... [id=rtbassoc-01a73262d3a2f367b]
+aws_security_group.web: Destroying... [id=sg-019cba5d801fef305]
+aws_iam_instance_profile.web: Destruction complete after 0s
+aws_iam_role.web: Destroying... [id=seis616-tf-web-role]
+aws_route_table_association.public_b: Destruction complete after 0s
+aws_subnet.public_b: Destroying... [id=subnet-01be5a484263527e0]
+aws_route_table_association.public_a: Destruction complete after 1s
+aws_iam_role.web: Destruction complete after 1s
+aws_route_table.public: Destroying... [id=rtb-0fc8412cb06cd4fac]
+aws_subnet.public_a: Destroying... [id=subnet-03a24c65223ec24b3]
+aws_security_group.web: Destruction complete after 1s
+aws_subnet.public_b: Destruction complete after 1s
+aws_subnet.public_a: Destruction complete after 0s
+aws_route_table.public: Destruction complete after 0s
+aws_internet_gateway.main: Destroying... [id=igw-077aaf93e95ba01f1]
+aws_internet_gateway.main: Destruction complete after 1s
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 00m40s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 00m50s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 01m00s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 01m10s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 01m20s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 01m30s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 01m40s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-XN4QBBOHSBEED4IF7LYVUTEVMQ, 01m50s elapsed]
+aws_db_instance.mysql: Destruction complete after 1m51s
+aws_db_subnet_group.mysql: Destroying... [id=seis616-tf-db-subnets]
+aws_security_group.db: Destroying... [id=sg-07e440b929283fa83]
+aws_db_subnet_group.mysql: Destruction complete after 0s
+aws_subnet.private_a: Destroying... [id=subnet-0589a5f75ba1d495e]
+aws_subnet.private_b: Destroying... [id=subnet-05b27e48ef7689cc4]
+aws_subnet.private_a: Destruction complete after 1s
+aws_subnet.private_b: Destruction complete after 1s
+aws_security_group.db: Destruction complete after 1s
+aws_vpc.main: Destroying... [id=vpc-0d7750c439505339e]
+aws_vpc.main: Destruction complete after 1s
+
+Destroy complete! Resources: 33 destroyed.

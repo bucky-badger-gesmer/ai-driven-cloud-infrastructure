@@ -1,0 +1,6 @@
+alb_dns_name = "seis616-tf-alb-1372724226.us-east-1.elb.amazonaws.com"
+alb_url = "http://seis616-tf-alb-1372724226.us-east-1.elb.amazonaws.com"
+instance1_public_ip = "32.202.158.33"
+instance2_public_ip = "44.201.203.215"
+rds_endpoint = "seis616-tf-mysql.c6to8euw2plx.us-east-1.rds.amazonaws.com"
+rds_port = 3306
